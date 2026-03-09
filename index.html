@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Color-by-Number Converter</title>
+	<link rel="stylesheet" href="styles.css">
+	<meta name="description" content="Upload a photo, convert it to a color-by-number image, then download it." />
+</head>
+<body>
+	<header>
+		<h1>Color-by-Number Converter</h1>
+		<p>Upload a photo, choose palette size and block size, then convert and download.</p>
+	</header>
+
+	<main class="container">
+		<section class="controls">
+			<label class="file">
+				<span>Choose image</span>
+				<input id="imageInput" type="file" accept="image/*">
+			</label>
+
+			<div class="control-row">
+				<label>Colors: <output id="colorsOut">8</output></label>
+				<input id="colors" type="range" min="2" max="16" value="8">
+			</div>
+
+			<div class="control-row">
+				<label>Block size: <output id="blockOut">16</output> px</label>
+				<input id="blockSize" type="range" min="4" max="64" value="16">
+			</div>
+
+			<div class="control-row">
+				<label>Output style</label>
+				<select id="styleSelect">
+					<option value="squared">Squared (blocks)</option>
+					<option value="original">Keep original style</option>
+				</select>
+			</div>
+
+			<div class="buttons">
+				<button id="convertBtn">Convert</button>
+				<button id="downloadBtn">Download Image</button>
+				<button id="downloadLegendBtn">Download Legend</button>
+			</div>
+		</section>
+
+		<section class="preview">
+			<div class="canvas-wrap">
+				<h3>Result</h3>
+				<canvas id="resultCanvas"></canvas>
+			</div>
+
+			<div class="legend" id="legend">
+				<h3>Palette</h3>
+				<div id="swatches"></div>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<small>Made for stress-relief: mandala-style pixelation and numbering.</small>
+	</footer>
+
+	<script src="script.js"></script>
+</body>
+</html>
+
